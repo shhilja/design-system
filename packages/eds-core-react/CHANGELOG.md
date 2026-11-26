@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.5](https://github.com/shhilja/design-system/compare/eds-core-react@v2.6.4...eds-core-react@v2.6.5) (2026-11-26)
+
+
+### 🐛 Fixed
+
+* align and prevent shrinking of Datepicker toggle buttons ([#5372](https://github.com/shhilja/design-system/issues/5372)) ([9c18bab](https://github.com/shhilja/design-system/commit/9c18babae68d8dc6aa62a033fd04c0423a7f5272))
+* open multiple Autocomplete when clicking beside chips ([#5648](https://github.com/shhilja/design-system/issues/5648)) ([7a0ed15](https://github.com/shhilja/design-system/commit/7a0ed158e5de6547b955dc209846b59318a11904))
+* reflect inherited disabled state in Checkbox, Radio and Switch ([#5392](https://github.com/shhilja/design-system/issues/5392)) ([cfa17df](https://github.com/shhilja/design-system/commit/cfa17df1f03f45dcced33ef32c69932cc37b984e))
+* release eds-core-react@2.6.1 and eds-utils@2.2.1 with fixed workspace deps ([49fc5b7](https://github.com/shhilja/design-system/commit/49fc5b7ac579829ec068a57f6ded3236448edff2))
+* Today button in Datepicker now selects and navigates correctly ([#5340](https://github.com/shhilja/design-system/issues/5340)) ([160f178](https://github.com/shhilja/design-system/commit/160f178e32295e957e14a3cb3b351f71295a648e))
+
 ## [2.6.4](https://github.com/equinor/design-system/compare/eds-core-react@v2.6.3...eds-core-react@v2.6.4) (2026-10-19)
 
 

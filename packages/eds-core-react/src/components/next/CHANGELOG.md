@@ -4,6 +4,74 @@ All notable changes to EDS 2.0 beta components (`@equinor/eds-core-react/next`) 
 
 These are experimental components available under the `/next` entry point. They follow semantic versioning with a `beta` prerelease tag.
 
+## [3.0.0-beta.8](https://github.com/shhilja/design-system/compare/eds-core-react-next@v3.0.0-beta.7...eds-core-react-next@v3.0.0-beta.8) (2026-11-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* the TypeScript tokens under `@equinor/eds-tokens/next/ts/*` are now one file per colour scheme and density (`light-comfortable` and five more), each exporting `theme` with the semantic layer only. The `semantic`, `density`, `colors`, `primitives`, `font`, `elevation` and `color-scheme` modules are removed. The `layers` of a shadow use the platform's field names (`offsetX`, `offsetY`, `blur`, `spread`, `color`, `inset`) instead of React Native's shadow fields.
+* Switch (next) sets `data-tone="accent"` instead of `data-color-appearance`, and no longer sets `data-selectable-space`, `data-space-proportions` or `data-font-size`. Switch needs the beta token bundle.
+* Checkbox (next) sets `data-tone="accent"` instead of `data-color-appearance`, and no longer sets `data-selectable-space` or `data-space-proportions`. Checkbox needs the beta token bundle.
+* Radio (next) sets `data-tone="accent"` instead of `data-color-appearance`, and no longer sets `data-selectable-space` or `data-space-proportions`. A Radio without a label is a rounded square with the same padding and hover fill as a labelled Radio, instead of a circle. Radio needs the beta token bundle.
+* Field.Label, Field.Description and Field.HelperMessage no longer set `data-baseline`, so their text is not trimmed and Field-based components get taller labels. Field needs the beta token bundle.
+* Icon (next) sets `data-size` instead of `data-icon-size`. `size` now maps to the spacing token of the same name, and an Icon without `size` is `xl` (24px) whatever the surrounding text. To keep today's size, move up one name. The old names still compile, so TypeScript only catches `xs`:
+* Chip reads the beta token bundle, so apps need it and `data-color-scheme` for colours. Icons that are children of a Chip take the chip's icon size, so an `Icon`'s `size` prop no longer changes them. Chip sets `data-tone` instead of `data-color-appearance`, so CSS that targets `.eds-chip[data-color-appearance]` no longer matches. Chip no longer sets `data-selectable-space`, and density follows `compact`, `comfortable` and `relaxed`.
+* Icons that are direct children of Button follow the button's size and density, so an `Icon`'s `size` prop no longer changes them.
+* Checkbox no longer accepts `helperMessage`. Helper messages are not part of the Checkbox design.
+* a consumer-supplied `id` is now applied verbatim to the input in TextField, TextArea, Search, Autocomplete and Select. It was previously suffixed with `-input`. Code that targeted `#my-id-input`, or pointed an external `htmlFor`/`aria-describedby` at it, must use `#my-id`. The same applies to the public `useFieldIds` hook: `useFieldIds(id)` now returns `id` itself as `inputId`, previously `${id}-input`. The derived ids (`my-id-label`, `my-id-description`, `my-id-helper-message`) are unchanged.
+* `.eds-input` changes meaning — it is now the Input root container, while the native `<input>`/`<textarea>` carries `.control`. Any existing rule targeting `.eds-input` will silently match the wrong element. Consumers targeting any of the renamed classes in their own CSS must update. See ADR 0006 for the flat class name convention.
+* `className` and `style` now land on the outer wrapper element of `Checkbox`, `Radio` and `Switch`, not on the hidden native `<input>`. For `Checkbox` and `Radio` both props move; for `Switch` only `style` moves, as its `className` already targeted the root. To reach the native input, use a descendant selector, e.g. `.my-checkbox input { ... }`.
+* `className` and `style` now land on the root element of Input, TextField, Select, TextArea, Autocomplete and Search. They previously landed on the native `<input>` or `<textarea>`, and in Select on the inner `div.eds-select` wrapper. `Input.containerClassName` is removed; use `className`, which now targets that same container. To reach the native element, use a descendant selector, e.g. `.my-field input { ... }` (`.my-field select` in Select, `.my-field textarea` in TextArea).
+* default Tooltip (next) placement to bottom, matching EDS 1.0 ([#5509](https://github.com/shhilja/design-system/issues/5509))
+* consumers targeting these class names directly in their own CSS must update to the new flat names.
+* consumers targeting these class names directly in their own CSS must update to the new flat names.
+
+### ✨ Added
+
+* Accordion EDS 2.0 ([#4912](https://github.com/shhilja/design-system/issues/4912)) ([fbe6874](https://github.com/shhilja/design-system/commit/fbe6874a31249ada38656cd1444f770cf4004554))
+* add Autocomplete component to next/ ([#4808](https://github.com/shhilja/design-system/issues/4808)) ([10e0217](https://github.com/shhilja/design-system/commit/10e0217f266a97ef09f6972f6e4824d83ff29049))
+* add Avatar and AvatarNameLabel ([#5089](https://github.com/shhilja/design-system/issues/5089)) ([cd16c6d](https://github.com/shhilja/design-system/commit/cd16c6d36ab5ff002578fb0aece9072c5dd00f83))
+* Badge EDS 2.0 ([#4999](https://github.com/shhilja/design-system/issues/4999)) ([2235377](https://github.com/shhilja/design-system/commit/2235377b318cb4c75712d6b2380d16caa3aef721))
+* Dialog EDS 2.0 ([#4956](https://github.com/shhilja/design-system/issues/4956)) ([e2f6df2](https://github.com/shhilja/design-system/commit/e2f6df2f62991d3f5a0205b416ffcf5d880a3d17))
+* publish the TypeScript tokens as one file per colour scheme and density ([#5930](https://github.com/shhilja/design-system/issues/5930)) ([b2b8f3c](https://github.com/shhilja/design-system/commit/b2b8f3c1bf10da921e6b551ad8f95ff20f715b8e))
+* Select EDS 2.0 ([#4918](https://github.com/shhilja/design-system/issues/4918)) ([0be44ad](https://github.com/shhilja/design-system/commit/0be44adfbf0a45ad27b6b6b5f3a0cfb7337c4ec9))
+* wrap the published eds-tokens CSS bundle in [@layer](https://github.com/layer) eds-tokens ([#5653](https://github.com/shhilja/design-system/issues/5653)) ([5352fbe](https://github.com/shhilja/design-system/commit/5352fbee3b9750f822d408a2be9f8c631abfd96e)), closes [#5423](https://github.com/shhilja/design-system/issues/5423)
+
+
+### 🐛 Fixed
+
+* apply consumer id verbatim to input in next Field-based components ([#5564](https://github.com/shhilja/design-system/issues/5564)) ([17e6647](https://github.com/shhilja/design-system/commit/17e66471180ee165882eb792b84a7463903d4772))
+* convert Banner BEM classes to flat class names ([#5114](https://github.com/shhilja/design-system/issues/5114)) ([778515c](https://github.com/shhilja/design-system/commit/778515ca9e2eb6144fcf96f57b483d6afdaae25d))
+* convert Field, Switch, Radio, Checkbox BEM classes to flat class names ([#5115](https://github.com/shhilja/design-system/issues/5115)) ([84906f3](https://github.com/shhilja/design-system/commit/84906f3932d6049190ca91859c7b9a03968ab7d3))
+* convert Input and TextField BEM classes to flat class names ([#5127](https://github.com/shhilja/design-system/issues/5127)) ([e329f5a](https://github.com/shhilja/design-system/commit/e329f5affc39fc5170412913e5eb67a05ca98d5f))
+* correct TextArea helper message spacing in both density modes ([#4986](https://github.com/shhilja/design-system/issues/4986)) ([f1a3b4d](https://github.com/shhilja/design-system/commit/f1a3b4dcab016f4236e0d10ffcf63af4e25d6486))
+* default beta colour tokens to light when no data-color-scheme is set ([#5835](https://github.com/shhilja/design-system/issues/5835)) ([b26fde5](https://github.com/shhilja/design-system/commit/b26fde564e142708977665d42bfd9c2cb45445bb))
+* default Tooltip (next) placement to bottom, matching EDS 1.0 ([#5509](https://github.com/shhilja/design-system/issues/5509)) ([1c553ac](https://github.com/shhilja/design-system/commit/1c553ac57c27f4d821f7a5f48000fee51416224b))
+* describe AvatarNameLabel for agents ([#5845](https://github.com/shhilja/design-system/issues/5845)) ([ece25d6](https://github.com/shhilja/design-system/commit/ece25d63bfc3b325f429700a064e934ed1d55c49))
+* **eds-core-react:** remove box-shadow from Switch handle ([#4980](https://github.com/shhilja/design-system/issues/4980)) ([2f0dd96](https://github.com/shhilja/design-system/commit/2f0dd96d685107e5d770bbfb00b8dde8cf80869a)), closes [#4838](https://github.com/shhilja/design-system/issues/4838)
+* **eds-core-react:** replace styled-components Progress with spinning icon in Autocomplete ([#4982](https://github.com/shhilja/design-system/issues/4982)) ([9581f89](https://github.com/shhilja/design-system/commit/9581f892ef28d8d4fa1195ef05818c5fadf34f4c))
+* enable the Autocomplete Add option when no option matches exactly ([#5605](https://github.com/shhilja/design-system/issues/5605)) ([73d423c](https://github.com/shhilja/design-system/commit/73d423c2f140c2ee37768963f0c1a8e732d4b83b))
+* expand Accordion panel in browsers without calc-size() ([#5740](https://github.com/shhilja/design-system/issues/5740)) ([ce73731](https://github.com/shhilja/design-system/commit/ce73731421d3b840d20921d3cfd476746b604faf))
+* keep the child's ref and honour preventDefault in Slot (next) ([#5627](https://github.com/shhilja/design-system/issues/5627)) ([4bebe6c](https://github.com/shhilja/design-system/commit/4bebe6c51094e21c5f101338449a3bc97bb22a07))
+* reflect inherited disabled state in Checkbox, Radio and Switch in /next ([#5406](https://github.com/shhilja/design-system/issues/5406)) ([cdbd403](https://github.com/shhilja/design-system/commit/cdbd4035a024aad539890b900729f4c53302b728))
+* rely on parent flex gap for Field helper-message spacing ([#5080](https://github.com/shhilja/design-system/issues/5080)) ([8a18fb6](https://github.com/shhilja/design-system/commit/8a18fb697aaeab3bdab6f14bd3a47160377b58a7))
+* remove helperMessage prop from Checkbox ([#5644](https://github.com/shhilja/design-system/issues/5644)) ([586c057](https://github.com/shhilja/design-system/commit/586c057f517a19d1066725b57c070db3c531d0ad))
+* replace styled-components Tooltip with next/Tooltip in TextField and TextArea ([#4981](https://github.com/shhilja/design-system/issues/4981)) ([e3ea724](https://github.com/shhilja/design-system/commit/e3ea724eb99e9a3511686c07a2d7b9232f38cb10))
+* route className and style to outer wrapper in Checkbox, Radio and Switch ([#5410](https://github.com/shhilja/design-system/issues/5410)) ([fe45fb3](https://github.com/shhilja/design-system/commit/fe45fb332443e7e21bf8fb704b98da78c9bc8cbb))
+* route className and style to root element in next text input components ([#5409](https://github.com/shhilja/design-system/issues/5409)) ([8bcaf63](https://github.com/shhilja/design-system/commit/8bcaf6368e801ed6ee1d6befcd94ebd96e36c087))
+
+
+### ♻️ Refactoring
+
+* **eds-core-react:** migrate Banner.Message and Chip label off TypographyNext ([#4984](https://github.com/shhilja/design-system/issues/4984)) ([ea19590](https://github.com/shhilja/design-system/commit/ea195904f5321e89930f3d0247025ac4deeb9283)), closes [#4835](https://github.com/shhilja/design-system/issues/4835) [#4836](https://github.com/shhilja/design-system/issues/4836)
+* migrate Button (next) to beta tokens ([#5222](https://github.com/shhilja/design-system/issues/5222)) ([d7ee02b](https://github.com/shhilja/design-system/commit/d7ee02b1467b940217095b25aef1b519aea90f3d))
+* migrate Checkbox (next) to beta tokens ([#5796](https://github.com/shhilja/design-system/issues/5796)) ([11aedac](https://github.com/shhilja/design-system/commit/11aedace921ac02cbbf28d9d62802304c321e089))
+* migrate Chip (next) to the redefined tokens ([#5225](https://github.com/shhilja/design-system/issues/5225)) ([e34181a](https://github.com/shhilja/design-system/commit/e34181a1bec007e5f1559b6a4c19c1d8a84bf493))
+* migrate Field (next) to beta tokens ([#5794](https://github.com/shhilja/design-system/issues/5794)) ([e5710cd](https://github.com/shhilja/design-system/commit/e5710cd03cf4316930f2a75befeb6a6b2205de64))
+* migrate Icon (next) to beta tokens ([#5735](https://github.com/shhilja/design-system/issues/5735)) ([4479f6b](https://github.com/shhilja/design-system/commit/4479f6be99fb406c92bc3a662683b80e908d2bf5))
+* migrate Radio (next) to beta tokens ([#5803](https://github.com/shhilja/design-system/issues/5803)) ([22b8515](https://github.com/shhilja/design-system/commit/22b851558a36152eb0bf0adab567dcbb66e68548))
+* migrate Switch (next) to beta tokens ([#5887](https://github.com/shhilja/design-system/issues/5887)) ([531ac93](https://github.com/shhilja/design-system/commit/531ac93348c6a3c3316f88e15dffd6e57e898d96))
+
 ## [3.0.0-beta.7](https://github.com/equinor/design-system/compare/eds-core-react-next@v3.0.0-beta.6...eds-core-react-next@v3.0.0-beta.7) (2026-11-20)
 
 

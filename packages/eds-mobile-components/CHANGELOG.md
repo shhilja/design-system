@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.5.0](https://github.com/shhilja/design-system/compare/eds-mobile-components@v0.4.0...eds-mobile-components@v0.5.0) (2026-11-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* the `react-native` peer range is now `^0.88.1`, the `react` and `react-dom` peer ranges are now `^19.3.0`, and the `expo-font`, `react-native-gesture-handler`, `react-native-reanimated`, `react-native-svg` and `react-native-worklets` peer ranges moved to the versions Expo SDK 58 bundles. Ref types for `View` and `TextInput` change to `ComponentRef<typeof View>` and `ComponentRef<typeof TextInput>`, so `useRef<TextInput>` no longer type-checks. The iOS app has been built with Xcode 27.2.
+
+### ✨ Added
+
+* enhance eds-cli and its component data after the MVP reviews ([#5814](https://github.com/shhilja/design-system/issues/5814)) ([6d16a9d](https://github.com/shhilja/design-system/commit/6d16a9daf9aea5699e7d2c442bbceedcaa231507))
+
+
+### 🐛 Fixed
+
+* close remaining findings from Claude review ([3f7ad9e](https://github.com/shhilja/design-system/commit/3f7ad9ea27b136d6a0a7fb07afe07246ba55fc5a))
+* keep component styles when a style prop is passed ([#5414](https://github.com/shhilja/design-system/issues/5414)) ([733ae91](https://github.com/shhilja/design-system/commit/733ae91bff59242b2d8a908ae8b43caf9ed7ed07))
+
+
+### 📦 Build System
+
+* upgrade to Expo SDK 58 and React Native 0.88 ([#5807](https://github.com/shhilja/design-system/issues/5807)) ([5313baa](https://github.com/shhilja/design-system/commit/5313baa7b30f4c2839dc69f4cda3b37ef540dfec))
+
 ## [0.4.0](https://github.com/equinor/design-system/compare/eds-mobile-components@v0.3.2...eds-mobile-components@v0.4.0) (2026-11-04)
 
 

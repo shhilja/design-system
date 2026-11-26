@@ -5,6 +5,46 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0-beta.12](https://github.com/shhilja/design-system/compare/eds-tokens@v3.0.0-beta.11...eds-tokens@v3.0.0-beta.12) (2026-11-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* the TypeScript tokens under `@equinor/eds-tokens/next/ts/*` are now one file per colour scheme and density (`light-comfortable` and five more), each exporting `theme` with the semantic layer only. The `semantic`, `density`, `colors`, `primitives`, `font`, `elevation` and `color-scheme` modules are removed. The `layers` of a shadow use the platform's field names (`offsetX`, `offsetY`, `blur`, `spread`, `color`, `inset`) instead of React Native's shadow fields.
+* stop publishing the foundation and input token sets in eds-tokens ([#5660](https://github.com/shhilja/design-system/issues/5660))
+
+### ✨ Added
+
+* add bundled variables.css to the Tokens Studio release pipeline ([#5209](https://github.com/shhilja/design-system/issues/5209)) ([1243030](https://github.com/shhilja/design-system/commit/1243030ac8175465241c4e9ea288393f00693010))
+* publish the TypeScript tokens as one file per colour scheme and density ([#5930](https://github.com/shhilja/design-system/issues/5930)) ([b2b8f3c](https://github.com/shhilja/design-system/commit/b2b8f3c1bf10da921e6b551ad8f95ff20f715b8e))
+* stop publishing the foundation and input token sets in eds-tokens ([#5660](https://github.com/shhilja/design-system/issues/5660)) ([ff712d8](https://github.com/shhilja/design-system/commit/ff712d8cd657cd778daf4a5940aa92e61a76b72a)), closes [#5657](https://github.com/shhilja/design-system/issues/5657)
+* update tokens from Tokens Studio release ([#5182](https://github.com/shhilja/design-system/issues/5182)) ([6074f72](https://github.com/shhilja/design-system/commit/6074f721b4072741c50498d63c10ab3ebe45185e))
+* update tokens from Tokens Studio release ([#5275](https://github.com/shhilja/design-system/issues/5275)) ([7bff44b](https://github.com/shhilja/design-system/commit/7bff44b292a215a74d467ee2c303e7bbc0802e0c))
+* update tokens from Tokens Studio release ([#5280](https://github.com/shhilja/design-system/issues/5280)) ([6ebf5b6](https://github.com/shhilja/design-system/commit/6ebf5b65f9b97cd404e7447b2d36c8c92677ea1e))
+* update tokens from Tokens Studio release ([#5284](https://github.com/shhilja/design-system/issues/5284)) ([4be182a](https://github.com/shhilja/design-system/commit/4be182af039471e9b06001b8a8537c6aa95ae35d))
+* update tokens from Tokens Studio release ([#5331](https://github.com/shhilja/design-system/issues/5331)) ([9120256](https://github.com/shhilja/design-system/commit/91202564625a776bbe3a10e7b1374b575c740b84))
+* update tokens from Tokens Studio release ([#5362](https://github.com/shhilja/design-system/issues/5362)) ([916f867](https://github.com/shhilja/design-system/commit/916f867e96977c4a15bf6c46ec1f98e54da0b6ee))
+* update tokens from Tokens Studio release ([#5555](https://github.com/shhilja/design-system/issues/5555)) ([b97f080](https://github.com/shhilja/design-system/commit/b97f0800e0aa96c27b6ef76e6da7534c6ff98989))
+* update tokens from Tokens Studio release ([#5650](https://github.com/shhilja/design-system/issues/5650)) ([2b93619](https://github.com/shhilja/design-system/commit/2b936199080c8cbb85f170de979a4cf73fc234ee))
+* update tokens from Tokens Studio release ([#5698](https://github.com/shhilja/design-system/issues/5698)) ([ea152bf](https://github.com/shhilja/design-system/commit/ea152bfbfd4d5c26920a9402bb948ccea29b914d))
+* update tokens from Tokens Studio release ([#5798](https://github.com/shhilja/design-system/issues/5798)) ([b81474b](https://github.com/shhilja/design-system/commit/b81474b8a10847bcbfcd15e531ca532ae7b1bacf))
+* update tokens from Tokens Studio release ([#5846](https://github.com/shhilja/design-system/issues/5846)) ([b5e4c0d](https://github.com/shhilja/design-system/commit/b5e4c0d433632fc572911035ee19bc21137064b8)), closes [#5843](https://github.com/shhilja/design-system/issues/5843)
+* update tokens from Tokens Studio release ([#5885](https://github.com/shhilja/design-system/issues/5885)) ([a858342](https://github.com/shhilja/design-system/commit/a858342e66ae7dbda420009593d3e46648e88858))
+* update tokens from Tokens Studio release ([#5937](https://github.com/shhilja/design-system/issues/5937)) ([5429d51](https://github.com/shhilja/design-system/commit/5429d51aa995bbcc809b3af9ed20d0559f491aa1))
+* wrap the published eds-tokens CSS bundle in [@layer](https://github.com/layer) eds-tokens ([#5653](https://github.com/shhilja/design-system/issues/5653)) ([5352fbe](https://github.com/shhilja/design-system/commit/5352fbee3b9750f822d408a2be9f8c631abfd96e)), closes [#5423](https://github.com/shhilja/design-system/issues/5423)
+
+
+### 🐛 Fixed
+
+* add a generic sans-serif fallback to the font-family tokens ([#5706](https://github.com/shhilja/design-system/issues/5706)) ([f5066d9](https://github.com/shhilja/design-system/commit/f5066d9ada549728206b0ef7bde3e155f0f16390)), closes [#5701](https://github.com/shhilja/design-system/issues/5701)
+* default beta colour tokens to light when no data-color-scheme is set ([#5835](https://github.com/shhilja/design-system/issues/5835)) ([b26fde5](https://github.com/shhilja/design-system/commit/b26fde564e142708977665d42bfd9c2cb45445bb))
+* emit the beta semantic token layer under the color-scheme scopes ([#5239](https://github.com/shhilja/design-system/issues/5239)) ([470a35e](https://github.com/shhilja/design-system/commit/470a35e8c97dc3b6dee6235b4d809cf9fe5d894e))
+* fall back to monospace for the mono font family ([#5830](https://github.com/shhilja/design-system/issues/5830)) ([72adb95](https://github.com/shhilja/design-system/commit/72adb9510cd86dba3104d422b346070e0c912549)), closes [#5800](https://github.com/shhilja/design-system/issues/5800)
+* fold token math and discover export files when generating TS tokens ([#5369](https://github.com/shhilja/design-system/issues/5369)) ([da33289](https://github.com/shhilja/design-system/commit/da33289b0ee50f51e9ac4193e7ba358915403fbc))
+* next/ts/* specifiers no longer take a .ts extension ([#5678](https://github.com/shhilja/design-system/issues/5678)) ([bef91ec](https://github.com/shhilja/design-system/commit/bef91ec06ee70cdd02c1c0d8d6f340ad27907b99)), closes [#5671](https://github.com/shhilja/design-system/issues/5671)
+* propagate density-aware spacing aliases to comfortable mode ([#5091](https://github.com/shhilja/design-system/issues/5091)) ([331477d](https://github.com/shhilja/design-system/commit/331477decf681fce4db1a385c8533e2574f38ca4))
+* re-resolve semantic tokens inside data-density subtrees ([#5568](https://github.com/shhilja/design-system/issues/5568)) ([dcae9ff](https://github.com/shhilja/design-system/commit/dcae9ffe50918162c16dda6421ec499ff971e643))
+
 ## [3.0.0-beta.11](https://github.com/equinor/design-system/compare/eds-tokens@v3.0.0-beta.10...eds-tokens@v3.0.0-beta.11) (2026-11-20)
 
 

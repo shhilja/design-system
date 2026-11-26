@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0](https://github.com/shhilja/design-system/compare/eds-icons@v1.7.0...eds-icons@v1.8.0) (2026-11-26)
+
+
+### ✨ Added
+
+* add dark_mode_filled and sun_filled icons ([#5880](https://github.com/shhilja/design-system/issues/5880)) ([b1f3777](https://github.com/shhilja/design-system/commit/b1f3777377ae6256454a8e21346486e2b07af5b5))
+* add plug_connect icon ([#5405](https://github.com/shhilja/design-system/issues/5405)) ([5f044d0](https://github.com/shhilja/design-system/commit/5f044d0f639588a55b7249c0c92a2c3824c0902c))
+* **eds-icons:** add dark_mode icon ([#4926](https://github.com/shhilja/design-system/issues/4926)) ([03bdd0c](https://github.com/shhilja/design-system/commit/03bdd0cc1a476cbeb906e739e7069eb157f30105))
+* **eds-icons:** add shield and shield_outline icons ([#5421](https://github.com/shhilja/design-system/issues/5421)) ([4c691ad](https://github.com/shhilja/design-system/commit/4c691adedaf8f6a8949d71b9190e29520d73ba39))
+
+
+### 🐛 Fixed
+
+* **eds-icons:** republish to include dark_mode icon ([#5112](https://github.com/shhilja/design-system/issues/5112)) ([593a0bd](https://github.com/shhilja/design-system/commit/593a0bd38f71cfdb7f41d73820cf7f61f8eb27b8))
+
 ## [1.7.0](https://github.com/equinor/design-system/compare/eds-icons@v1.6.0...eds-icons@v1.7.0) (2026-11-20)
 
 
